@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Cristian Sasinka - Full Stack Developer. Portfolio profesional con proyectos, habilidades y experiencia en React, Angular, Node.js, Python, SQL y NoSQL.">
+  <title>Cristian Sasinka · Full Stack Developer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='10' width='24' height='18' rx='4' fill='%231a1a1a' stroke='%23dc143c' stroke-width='2'/%3E%3Cpath d='M16 4v6' stroke='%23dc143c' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='3' r='2.5' fill='%23dc143c'/%3E%3Ccircle cx='11' cy='18' r='2.5' fill='%23dc143c'/%3E%3Ccircle cx='21' cy='18' r='2.5' fill='%23dc143c'/%3E%3Ccircle cx='11' cy='18' r='1' fill='%23fff'/%3E%3Ccircle cx='21' cy='18' r='1' fill='%23fff'/%3E%3Crect x='11' y='24' width='10' height='2' rx='1' fill='%23dc143c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="bot/bot.css">
+  <style>
+
+  </style>
+</head> 
+
+<body>
+  <!-- Header -->
+  <section id="header">
+    <div class="header container">
+      <div class="nav-bar">
+        <div class="brand">
+          <a href="index.html#hero">
+            <h1><span>C</span>ristian <span>S</span>asinka</h1>
+          </a>
+        </div>
+        <div class="nav-list">
+          <div class="hamburger">
+            <div class="bar"></div>
+          </div>
+            <ul>
+            <li><a href="index.html#hero" data-after="Home">Home</a></li>
+            <li><a href="index.html#services" data-after="Service">Servicios</a></li>
+            <li><a href="index.html#projects" data-after="Projects">Proyectos</a></li>
+            <li><a href="index.html#about" data-after="About">Sobre mi</a></li>
+            <li><a href="index.html#contact" data-after="Contact">Contacto</a></li>
+            <li><a href="agentes/index.html" data-after="Agentes">Agentes</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="music-bar">
+      <div class="music-control">
+        <div class="speaker speaker-left">
+          <div class="speaker-grill"></div>
+          <div class="woofer">
+            <div class="woofer-dustcap"></div>
+          </div>
+          <div class="cabinet-shine"></div>
+          <div class="cabinet-side"></div>
+        </div>
+        <button id="music-btn" class="music-btn" aria-label="Reproducir música de fondo" title="Música de fondo">
+          <i class="bi bi-play-fill"></i>
+        </button>
+        <div class="speaker speaker-right">
+          <div class="speaker-grill"></div>
+          <div class="woofer">
+            <div class="woofer-dustcap"></div>
+          </div>
+          <div class="cabinet-shine"></div>
+          <div class="cabinet-side"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Header -->
+
+  <!-- Hero Section  -->
+  <section id="hero">
+    <div class="hero container">
+      <div>
+        <h1>Hola, <span></span></h1>
+        <h1>Mi nombre es <span></span></h1>
+        <h1>Cristian <span> </span> Sasinka</h1>
+        <a href="index.html#projects" type="button" class="cta">Proyectos</a>
+      </div>
+    </div>
+  </section>
+  <!-- End Hero Section  -->
+
+  <!-- Service Section -->
+  <section id="services">
+    <div class="services container">
+      <div class="service-top">
+        <h1 class="section-title">Serv<span>i</span>cios</h1>
+        <p>Diseño y desarrollo de interfaces de usuario: utilizando tecnologías como HTML, CSS, JavaScript, React y Angular.
+          Desarrollo de sitios web responsivos: que se adapten a diferentes dispositivos (móviles, tablets, etc.).
+          Integración de APIs: Conectamos tu sitio web con servicios externos para ampliar sus funcionalidades.
+          Optimización de sitios web para motores de búsqueda (SEO).</p>
+      </div>
+      <div class="service-bottom">
+        <div class="service-item">
+          <div class="icon"><img src="img/ico1.png" /></div>
+          <h2>Desarrollo web completo:</h2>
+          <p>Desde el diseño hasta el despliegue de aplicaciones web personalizadas.</p>
+        </div>
+        <div class="service-item">
+          <div class="icon"><img src="img/ico1.png" /></div>
+          <h2>Desarrollo de front-end:</h2>
+          <p> Creación de interfaces de usuario modernas y responsivas utilizando las últimas tecnologías.</p>
+        </div>
+        <div class="service-item">
+          <div class="icon"><img src="img/ico1.png" /></div>
+          <h2>Desarrollo de back-end:</h2>
+          <p>Construcción de APIs robustas y escalables para aplicaciones web y móviles.</p>
+        </div>
+        <div class="service-item">
+          <div class="icon"><img src="img/ico1.png" /></div>
+          <h2>Mantenimiento y actualización de sitios web existentes:</h2>
+          <p>Corrección de errores, adición de nuevas funcionalidades y optimización del rendimiento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Service Section -->
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="projects container">
+      <div class="projects-header">
+        <h1 class="section-title">Proyectos <span>Recientes</span></h1>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="python">
+            <i class="bi bi-filetype-py"></i>&nbsp; Python
+          </button>
+          <button class="filter-btn" data-filter="cms">
+            <i class="bi bi-speedometer2"></i>&nbsp; CMS
+          </button>
+        </div>
+      </div>
+      <div class="all-projects">
+        <div class="project-item" data-category="fullstack">
+          <div class="project-info">
+            <h1>Proyecto 1</h1>
+            <h2>WebSite Sasinka Reciclados</h2>
+            <p>Pagina web de compra de materiales reciclables en html5, css3 and javascript</p>
+            <div class="container-a-project">
+              <a href="SASINKARECICLADOS/index.html" target="_blank" class="class-a-p2">Enlace a proyecto
+              <i class="bi bi-box-arrow-right" style="position: relative ; top: 13px; left: 30px; font-size: 50px;"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-img">
+            <img src="img/img-1.png" alt="img">
+          </div>
+        </div>
+        <div class="project-item" data-category="catalogos">
+          <div class="project-info">
+            <h1>Proyecto 2</h1>
+            <h2>Comidas AMICI - Menú Digital</h2>
+            <p>Menú digital interactivo para Comidas AMICI en Bialet Massé. Catálogo de pizzas, lomos, empanadas y más, con diseño moderno y experiencia mobile-first.</p>
+            <div class="container-a-project">
+              <a href="https://carta-amici-2ss.pages.dev/" target="_blank" class="class-a-p2">Enlace a proyecto
+              <i class="bi bi-box-arrow-right" style="position: relative ; top: 13px; left: 30px; font-size: 50px;"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-img">
+            <img src="img/img-1.png" alt="img">
+          </div>
+        </div>
+        <div class="project-item" data-category="catalogos">
+          <div class="project-info">
+            <h1>Proyecto 3</h1>
+            <h2>SASINKA Metal - Planta de Reciclaje</h2>
+            <p>Planta de reciclaje en Santa María de Punilla, Córdoba, especializada en la compra de chatarra, cobre, aluminio, bronce y otros metales. Sitio web con precios actualizados, tarjetas interactivas y formulario de contacto directo para gestionar la venta de materiales reciclables.</p>
+            <div class="container-a-project">
+              <a href="https://sasinka-metal.pages.dev/" target="_blank" class="class-a-p2">Enlace a proyecto
+              <i class="bi bi-box-arrow-right" style="position: relative ; top: 13px; left: 30px; font-size: 50px;"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-img">
+            <img src="img/img-1.png" alt="img">
+          </div>
+        </div>
+        <div class="project-item" data-category="catalogos">
+          <div class="project-info">
+            <h1>Proyecto 4</h1>
+            <h2>CV Cristian Sasinka - Currículum Web</h2>
+            <p>Currículum vitae digital de Cristian Sasinka, Desarrollador Fullstack. CV web con perfil profesional, educación, habilidades técnicas, experiencia laboral y descarga de PDF. Diseñado con estilo dark metálico y acentos rojos, responsive y moderno.</p>
+            <div class="container-a-project">
+              <a href="https://cv-cristian-sasinka.pages.dev/" target="_blank" class="class-a-p2">Enlace a proyecto
+              <i class="bi bi-box-arrow-right" style="position: relative ; top: 13px; left: 30px; font-size: 50px;"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-img">
+            <img src="img/img-1.png" alt="img">
+          </div>
+        </div>
+        <div class="project-item" data-category="catalogos">
+          <div class="project-info">
+            <h1>Proyecto 5</h1>
+            <h2>Generador QR Pro</h2>
+            <p>Aplicación web creada con React y desplegada en Cloudflare Workers que genera códigos QR personalizados. Permite crear QR de texto, URLs, WiFi y WhatsApp, con opciones para ajustar tamaño, subir logos personalizados al centro del código y descargar el resultado en PNG. Incluye modo oscuro/claro y validación en tiempo real.</p>
+            <div class="container-a-project">
+              <a href="https://codigo-qr-react.ssnkcode.workers.dev/" target="_blank" class="class-a-p2">Enlace a proyecto
+              <i class="bi bi-box-arrow-right" style="position: relative ; top: 13px; left: 30px; font-size: 50px;"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-img">
+            <img src="img/img-1.png" alt="img">
+          </div>
+        </div>
+        <div class="project-item hidden" data-category="python">
+          <div class="project-info">
+            <h1>Proyecto 1</h1>
+            <h2>Grabador Pro</h2>
+            <p>Grabador de pantalla para Windows con interfaz gráfica en español (Tkinter). Permite seleccionar con el mouse el área a grabar, superponer la cámara web y grabar el micrófono, mezclando el audio y el video final con ffmpeg. Incluye hotkeys globales para iniciar, pausar y guardar la grabación.</p>
+            <div class="container-a-project">
+              <a href="https://github.com/ssnkcode/grabador_pantalla.git" target="_blank" class="class-a-p2">Ver repositorio en GitHub
+              <i class="bi bi-github" style="position: relative ; top: 3px; left: 8px; font-size: 30px;"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-img">
+            <img src="img/img-1.png" alt="Grabador Pro">
+          </div>
+        </div>
+        <div class="project-item hidden" data-category="python">
+          <div class="project-info">
+            <h1>Proyecto 2</h1>
+            <h2>Chat con tus Documentos (RAG Local)</h2>
+            <p>Aplicación de RAG (Retrieval Augmented Generation) 100% local creada con Streamlit y Ollama. Permite subir documentos (PDF, DOCX, TXT, PPTX y XLSX), procesarlos y hacerles preguntas en lenguaje natural con respuestas en streaming, sin enviar datos a la nube.</p>
+            <div class="container-a-project">
+              <a href="https://github.com/ssnkcode/rag_ssnk.git" target="_blank" class="class-a-p2">Ver repositorio en GitHub
+              <i class="bi bi-github" style="position: relative ; top: 3px; left: 8px; font-size: 30px;"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-img">
+            <img src="img/img-1.png" alt="Chat con tus Documentos RAG">
+          </div>
+        </div>
+        <div class="project-item hidden" data-category="cms">
+          <div class="project-info">
+            <h1>Proyecto 1</h1>
+            <h2>Catálogo SsnkCode con CMS Local</h2>
+            <p>Catálogo digital con sistema de gestión de contenidos (CMS) en local. Administra los productos desde tu propia máquina y, al cargarlos, el catálogo web se actualiza automáticamente: la tienda en línea refleja al instante los últimos cambios, para que tus clientes siempre encuentren una experiencia de compra elegante, actualizada y sin complicaciones.</p>
+            <div class="container-a-project">
+              <a href="https://github.com/ssnkcode/saska_cms_back-local.git" target="_blank" class="class-a-p2">Ver repositorio en GitHub
+              <i class="bi bi-github" style="position: relative ; top: 3px; left: 8px; font-size: 30px;"></i>
+              </a>
+              <a href="https://saskashop.pages.dev/" target="_blank" class="class-a-p2">Ver catálogo
+              <i class="bi bi-box-arrow-right" style="position: relative ; top: 3px; left: 8px; font-size: 30px;"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-img">
+            <img src="img/img-1.png" alt="Catálogo SsnkCode con CMS Local">
+          </div>
+        </div>
+        <div class="coming-soon hidden">
+          <div class="coming-soon-icon">
+            <i class="bi bi-tools"></i>
+          </div>
+          <h2 class="coming-soon-title">Próximamente</h2>
+          <p class="coming-soon-text">Nuevos proyectos FullStack en desarrollo. ¡Vuelve pronto para verlos!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Projects Section -->
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="about container">
+      <div class="col-left">
+        <div class="about-img">
+          <img src="img/img-2.png" alt="img">
+        </div>
+      </div>
+      <div class="col-right">
+        <h1 class="section-title">Sobre <span>mi</span></h1>
+        <h2>Full Stack Developer</h2>
+        <p>"Soy un desarrollador Full Stack con una gran pasión por crear experiencias de usuario excepcionales.
+          Domino HTML, CSS, JavaScript y frameworks modernos como React y Angular para el frontend,
+          y también desarrollo backend con Node.js y Python. Tengo experiencia trabajando tanto con bases de datos
+          SQL como NoSQL, lo que me permite abordar proyectos de principio a fin. Me encanta aprender nuevas
+          tecnologías y estoy siempre buscando oportunidades para mejorar mis habilidades."</p>
+      <div class="conteiner-btn">
+        <a href="CV_web/index.html" class="cta">Ver CV</a>
+        <a href="CV_web/CV_Cristian_Sasinka.pdf" download="CV_Cristian_Sasinka.pdf" class="cta">Download CV</a>
+        <a href="Flip_Card/index.html" class="cta">FODA</a>
+      </div>
+      </div>
+    </div>
+  </section>
+  <!-- End About Section -->
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="contact container">
+      <div>
+        <h1 class="section-title">Contacto <span>info</span></h1>
+      </div>
+      <div class="contact-items">
+        <div class="contact-item">
+          <!-- <a style="display: flex;" href="https://wa.me/543541682310" target="_blank" class="cantact-item-2"> -->
+          <div class="icon"><img src="img/contacto-1.png"/></div>
+          <div class="contact-info">
+            <h1>Phone</h1>
+            <h2>+54 3541682310</h2>
+          </div>
+        <!-- </a> -->
+        </div>
+        <div class="contact-item">
+          <div class="icon"><img src="img/correo-1.png" /></div>
+          <div class="contact-info">
+            <h1>Email</h1>
+            <h2>sasinkaa2011@gmail.com</h2>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="icon"><img src="img/ubicacion.png" /></div>
+          <div class="contact-info">
+            <h1>Dirección</h1>
+            <h2>Punilla, Córdoba, Argentina</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Contact Section -->
+
+
+
+  <!-- start button whatsapp -->
+  <a href="https://wa.me/543541682310" class="whatsapp-button" target="_blank">
+    <i class="bi bi-whatsapp"></i>
+    <span class="whatsapp-number">+54 3541 682310</span>
+  </a>
+  <!-- end button whatsapp -->
+  <section id="footer">
+    <div class="footer container">
+      <div class="brand">
+        <h1><span>C</span>ristian <span>S</span>asinka</h1>
+      </div>
+      <h2>Su solución web completa</h2>
+      <!-- <div class="social-icon">
+        <div class="social-item">
+          <a href="index.html#"><img src="https://img.icons8.com/bubbles/100/000000/facebook-new.png" /></a>
+        </div>
+        <div class="social-item">
+          <a href="index.html#"><img src="https://img.icons8.com/bubbles/100/000000/instagram-new.png" /></a>
+        </div>
+        <div class="social-item">
+          <a href="index.html#"><img src="https://img.icons8.com/bubbles/100/000000/twitter.png" /></a>
+        </div> 
+        <div class="social-item">
+          <a href="index.html#"><img src="https://img.icons8.com/bubbles/100/000000/behance.png" /></a>
+        </div>
+      </div> -->
+      <p>Copyright © 2026 Sasinka. All rights reserved</p>
+    </div>
+  </section>
+  <!-- End Footer -->
+
+  <!-- Contenedor oculto para YouTube -->
+  <div id="youtube-player" style="display:none;"></div>
+
+  <script src="bot/knowledge-base.js"></script>
+  <script src="bot/bot.js"></script>
+  <script src="app.js"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    // ===== REPRODUCTOR DE MÚSICA DE FONDO — LOOP 3:25 → FINAL DEL TEMA =====
+    // Usa fade de volumen para que el rebobinado sea imperceptible
+    (function() {
+      const btn = document.getElementById('music-btn');
+      const icon = btn.querySelector('i');
+      let player = null;
+      let playerReady = false;
+      let userStarted = false;
+      let loopInterval = null;
+      let isTransitioning = false;
+      let currentVolume = 30;
+
+      const START_SEC = 205; // 3:25
+      let fadeStart = null;  // se calcula al conocer la duración del video
+      let seekAt    = null;
+
+      // ---- Volumen suave con easing ----
+      function setVolumeSmooth(target, durationMs, callback) {
+        var start = currentVolume;
+        var diff = target - start;
+        var startTime = performance.now();
+
+        function step(now) {
+          var elapsed = now - startTime;
+          var progress = Math.min(elapsed / durationMs, 1);
+          var eased = 1 - (1 - progress) * (1 - progress); // ease-out cuadrático
+          currentVolume = Math.round(start + diff * eased);
+          try { player.setVolume(currentVolume); } catch(e) {}
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            if (callback) callback();
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      // ---- Inicializar player ----
+      function onYouTubeIframeAPIReady() {
+        player = new YT.Player('youtube-player', {
+          videoId: 'UdJTHTdUODw',
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            loop: 0,
+            start: START_SEC,
+            enablejsapi: 1,
+            modestbranding: 1,
+            rel: 0
+          },
+          events: {
+            onReady: function() {
+              playerReady = true;
+              player.setVolume(currentVolume);
+              // Calcular tiempos de fade según la duración real del video
+              var dur = player.getDuration();
+              fadeStart = dur - 1.3;
+              seekAt    = dur - 0.5;
+              startLoopMonitor();
+            },
+            onStateChange: function(e) {
+              if (e.data === YT.PlayerState.PLAYING) {
+                btn.classList.add('playing');
+                icon.className = 'bi bi-pause-fill';
+                isTransitioning = false;
+                if (!loopInterval) startLoopMonitor();
+              } else if (e.data === YT.PlayerState.PAUSED) {
+                btn.classList.remove('playing');
+                icon.className = 'bi bi-play-fill';
+                isTransitioning = false;
+                stopLoopMonitor();
+              } else if (e.data === YT.PlayerState.ENDED) {
+                // Safety net (no debería ocurrir si el monitor funciona)
+                player.seekTo(START_SEC, true);
+                player.playVideo();
+              }
+            }
+          }
+        });
+      }
+
+      // ---- Monitor con fading ----
+      function startLoopMonitor() {
+        if (loopInterval) return;
+        loopInterval = setInterval(function() {
+          if (!player || !playerReady || !fadeStart) return;
+          try {
+            var state = player.getPlayerState();
+            if (state !== YT.PlayerState.PLAYING || isTransitioning) return;
+            var t = player.getCurrentTime();
+
+            // Fade out al acercarse al final
+            if (t >= fadeStart && t < seekAt && currentVolume > 6) {
+              isTransitioning = true;
+              setVolumeSmooth(4, 160, function() {
+                player.seekTo(START_SEC, false); // dentro del buffer
+                setTimeout(function() {
+                  setVolumeSmooth(30, 200, function() {
+                    isTransitioning = false;
+                  });
+                }, 30);
+              });
+            }
+
+            // Safety net
+            if (t >= seekAt && !isTransitioning) {
+              isTransitioning = true;
+              player.seekTo(START_SEC, false);
+              setTimeout(function() {
+                isTransitioning = false;
+              }, 50);
+            }
+
+          } catch(e) { /* ignorar errores de API */ }
+        }, 50);
+      }
+
+      function stopLoopMonitor() {
+        if (loopInterval) {
+          clearInterval(loopInterval);
+          loopInterval = null;
+        }
+      }
+
+      // ---- Autoplay desactivado: la música solo comienza al hacer clic en el botón ----
+
+      window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
+
+      // ---- Play / Pause ----
+      function doPlay() {
+        if (!player || !playerReady) return;
+        if (!userStarted) {
+          player.seekTo(START_SEC, true);
+        }
+        player.playVideo();
+        btn.classList.add('playing');
+        icon.className = 'bi bi-pause-fill';
+        btn.setAttribute('aria-label', 'Pausar música de fondo');
+        btn.setAttribute('title', 'Pausar música');
+        userStarted = true;
+      }
+
+      function doPause() {
+        if (!player || !playerReady) return;
+        player.pauseVideo();
+        btn.classList.remove('playing');
+        icon.className = 'bi bi-play-fill';
+        btn.setAttribute('aria-label', 'Reproducir música de fondo');
+        btn.setAttribute('title', 'Música de fondo');
+      }
+
+      function toggleMusic() {
+        if (!playerReady) return;
+        var state = player.getPlayerState();
+        if (state === YT.PlayerState.PLAYING) {
+          doPause();
+        } else {
+          doPlay();
+        }
+      }
+
+      if (typeof YT !== 'undefined' && YT.loaded) {
+        onYouTubeIframeAPIReady();
+      }
+
+      btn.addEventListener('click', toggleMusic);
+      window.addEventListener('beforeunload', stopLoopMonitor);
+    })();
+  </script>
+</body>
+
+</html>

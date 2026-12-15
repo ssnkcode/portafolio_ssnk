@@ -1,0 +1,255 @@
+/* ============================================
+   FODA NAVBAR - DARK METALLIC THEME
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@100;300;400;500;600;700&display=swap');
+
+body{
+    font-family: 'Raleway', sans-serif;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+nav::-webkit-scrollbar {
+    width: 2px;
+    background-color: rgba(220, 20, 60, 0.1);
+}
+
+nav::-webkit-scrollbar-thumb {
+    width: 2px;
+    background-color: rgba(220, 20, 60, 0.3);
+    border-radius: 2px;
+}
+
+nav {
+    border-radius: 10px;
+    padding: 10px 0px 30px 0px;
+    margin: 10px 10px 0px 0px;
+    position: fixed;
+    z-index: 100;
+    right: 0px;
+    width: 90%;
+    max-height: 650px;
+    overflow-y: auto;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: #e0e0e0;
+    background: linear-gradient(160deg, rgba(15, 15, 15, 0.95) 0%, rgba(20, 20, 20, 0.9) 100%);
+    border: 1px solid rgba(220, 20, 60, 0.1);
+    transition: width 1.5s, max-height 2s 1s;
+    top: 0px;
+}
+
+.ocultarSeccionNav {
+    width: 55px;
+    max-height: 10px;
+    overflow: hidden;
+    border-radius: 20px;
+    transition: width 1.5s, max-height 2s 1s, border-radius 2s;
+    top: 0px;
+}
+
+.ocultarSeccionNav .seccionNav,
+.ocultarSeccionNav h2 {
+    transform: translateX(220px);
+    transition: all 2s;
+}
+
+nav .header img {
+    position: absolute;
+    top: 8px;
+    left: 14px;
+    width: 25px;
+    height: auto;
+    filter: brightness(0) saturate(100%) invert(36%) sepia(93%) saturate(1349%) hue-rotate(336deg) brightness(97%) contrast(101%);
+    transition: filter 0.3s ease;
+}
+
+nav .header img:hover {
+    filter: brightness(0) saturate(100%) invert(36%) sepia(93%) saturate(2000%) hue-rotate(336deg) brightness(120%) contrast(101%);
+}
+
+nav img {
+    filter: brightness(0) saturate(100%) invert(36%) sepia(93%) saturate(1349%) hue-rotate(336deg) brightness(97%) contrast(101%);
+    width: auto;
+    height: 25px;
+    transition: all 0.3s ease;
+}
+
+nav img:hover {
+    filter: brightness(0) saturate(100%) invert(36%) sepia(93%) saturate(2000%) hue-rotate(336deg) brightness(120%) contrast(101%);
+}
+
+nav h2 {
+    padding: 0px;
+    font-size: 23px;
+    font-weight: 500;
+    margin: 10px 0px 0px 0px;
+    color: #e8e8e8;
+    text-shadow: 0 0 20px rgba(220, 20, 60, 0.1);
+}
+
+nav p {
+    font-size: 20px;
+    font-weight: 500;
+    color: #c8c8c8;
+}
+
+nav > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 50px;
+}
+
+nav .header { 
+    margin: 30px 0px;
+}
+
+nav .visible,
+nav .darkMode {
+    display: flex;
+    align-items: center;
+    height: 63px;
+}
+
+nav .visible p,
+nav .darkMode p {
+    margin-left: 20px;
+    width: 175px;
+}
+
+nav .seccionNav {
+    overflow: hidden;
+    gap: 15px;
+}
+
+nav .oculto {
+    height: 0px;
+    transform: translateY(200px);
+    transition: all 1s;
+}
+
+nav .mostrar {
+    background: linear-gradient(160deg, #1a1a1a 0%, #222 100%);
+    border: 1px solid rgba(220, 20, 60, 0.15);
+    color: #e0e0e0;
+    border-radius: 20px;
+    width: 320px;
+    transform: translateY(0px);
+    transition: transform 1s;
+}
+
+nav .mostrar h4 {
+    color: #dc143c;
+    font-size: 18px;
+    font-weight: 500;
+    margin: 22px 0px 0px 0px;
+    text-shadow: 0 0 20px rgba(220, 20, 60, 0.2);
+}
+
+nav .mostrar .blanco,
+nav .mostrar .gris {
+    padding: 0px 15px;
+}
+
+nav .mostrar .blanco p,
+nav .mostrar .gris p {
+    padding: 5px 0px;
+    font-size: 16px;
+    font-weight: 500;
+    margin: 10px;
+    cursor: pointer;
+    color: #c8c8c8;
+    transition: all 0.3s ease;
+}
+
+nav .mostrar .blanco p:hover,
+nav .mostrar .gris p:hover {
+    color: #dc143c;
+    text-shadow: 0 0 15px rgba(220, 20, 60, 0.3);
+    transform: translateX(5px);
+}
+
+nav .mostrar .blanco p:active,
+nav .mostrar .gris p:active {
+    font-weight: 700;
+    color: #ff1a4a;
+}
+
+nav .mostrar .gris {
+    padding-top: 5px;
+    padding-bottom: 5px;
+    margin-top: 5px;
+    border-radius: 20px;
+    background: rgba(220, 20, 60, 0.05);
+    border: 1px solid rgba(220, 20, 60, 0.08);
+}
+
+nav .mostrar .RedesSociales {
+    display: grid;
+    margin: auto;
+    align-items: center;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 20px;
+}
+
+nav .mostrar .RedesSociales img {
+    width: 16px;
+    height: auto;
+}
+
+nav .mostrar .RedesSociales > div {
+    display: flex;
+    align-items: center;
+}
+
+nav .mostrar .RedesSociales > div p {
+    font-weight: 400;
+    font-size: 16px;
+}
+
+.arriba{
+    transform: rotate(-180deg);
+    transition: transform 1s;
+}
+
+.abajo{
+    transform: rotate(0deg);
+    transition: transform 1s;
+}
+
+nav a {
+    text-decoration: none;
+}
+
+nav a p {
+    transition: all 0.3s ease;
+}
+
+nav a:hover p {
+    color: #dc143c;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    nav h2 {
+        font-size: 20px;
+    }
+
+    nav p {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 480px) {
+    nav .mostrar {
+        width: 280px;
+    }
+
+    nav .mostrar .blanco p,
+    nav .mostrar .gris p {
+        font-size: 14px;
+    }
+}

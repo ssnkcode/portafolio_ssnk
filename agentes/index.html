@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Agentes OpenCode y Freebuff - Cristian Sasinka">
+  <title>Agentes · Cristian Sasinka</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='10' width='24' height='18' rx='4' fill='%231a1a1a' stroke='%23dc143c' stroke-width='2'/%3E%3Cpath d='M16 4v6' stroke='%23dc143c' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='3' r='2.5' fill='%23dc143c'/%3E%3Ccircle cx='11' cy='18' r='2.5' fill='%23dc143c'/%3E%3Ccircle cx='21' cy='18' r='2.5' fill='%23dc143c'/%3E%3Ccircle cx='11' cy='18' r='1' fill='%23fff'/%3E%3Ccircle cx='21' cy='18' r='1' fill='%23fff'/%3E%3Crect x='11' y='24' width='10' height='2' rx='1' fill='%23dc143c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Evitar FOUC: ocultar tabs hasta que JS cargue */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="agentes-navbar" id="agentesNavbar" role="navigation" aria-label="Navegación de Agentes">
+    <div class="agentes-navbar-inner">
+      <a href="../index.html" class="agentes-brand" aria-label="Volver al portfolio">
+        <span class="brand-arrow"><i class="bi bi-arrow-left"></i></span>
+        <span class="brand-text"><span>C</span>ristian <span>S</span>asinka</span>
+      </a>
+
+      <div class="agentes-nav-tabs" role="tablist">
+        <button class="agentes-tab active" data-tab="opencode" role="tab" aria-selected="true" aria-controls="tab-opencode" id="tab-btn-opencode">
+          <i class="bi bi-terminal-plus"></i>
+          <span>OpenCode</span>
+        </button>
+        <button class="agentes-tab" data-tab="freebuff" role="tab" aria-selected="false" aria-controls="tab-freebuff" id="tab-btn-freebuff">
+          <i class="bi bi-shield-check"></i>
+          <span>Freebuff</span>
+        </button>
+      </div>
+
+      <button class="agentes-menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <i class="bi bi-list"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== MOBILE OVERLAY MENU ===== -->
+  <div class="agentes-overlay" id="agentesOverlay" role="dialog" aria-hidden="true">
+    <div class="agentes-overlay-content">
+      <button class="agentes-overlay-close" id="overlayClose" aria-label="Cerrar menú">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <div class="agentes-overlay-tabs">
+        <button class="agentes-tab active" data-tab="opencode" role="tab" aria-selected="true" aria-controls="tab-opencode">
+          <i class="bi bi-terminal-plus"></i>
+          <span>OpenCode</span>
+        </button>
+        <button class="agentes-tab" data-tab="freebuff" role="tab" aria-selected="false" aria-controls="tab-freebuff">
+          <i class="bi bi-shield-check"></i>
+          <span>Freebuff</span>
+        </button>
+      </div>
+      <a href="../index.html" class="agentes-overlay-back">
+        <i class="bi bi-arrow-left"></i>
+        Volver al portfolio
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="agentes-main" id="agentesMain">
+
+    <!-- ===== OPENCODE TAB ===== -->
+    <section class="tab-content active" id="tab-opencode" role="tabpanel" aria-labelledby="tab-btn-opencode">
+      <div class="agentes-container">
+        <header class="agentes-page-header">
+          <h1 class="agentes-page-title">
+            <i class="bi bi-terminal-plus"></i>
+            OpenCode
+          </h1>
+          <p class="agentes-page-desc">Comandos esenciales y guía de instalación para OpenCode AI.</p>
+        </header>
+
+        <!-- npm install -->
+        <div class="agentes-card">
+          <div class="agentes-card-header">
+            <i class="bi bi-box-seam"></i>
+            <h2>Instalación con npm</h2>
+          </div>
+          <p class="agentes-card-desc">Instala OpenCode globalmente desde npm:</p>
+          <div class="code-block-wrapper">
+            <pre><code id="code-npm">npm i -g opencode-ai@latest</code></pre>
+            <button class="copy-btn" data-copy="code-npm" aria-label="Copiar comando">
+              <i class="bi bi-clipboard"></i>
+              <span class="copy-tooltip">Copiar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Basic commands -->
+        <div class="agentes-card">
+          <div class="agentes-card-header">
+            <i class="bi bi-terminal"></i>
+            <h2>Comandos básicos</h2>
+          </div>
+          <p class="agentes-card-desc">Comandos fundamentales para usar OpenCode:</p>
+
+          <div class="code-block-wrapper">
+            <pre><code id="code-cmd-1">opencode</code></pre>
+            <button class="copy-btn" data-copy="code-cmd-1" aria-label="Copiar comando">
+              <i class="bi bi-clipboard"></i>
+              <span class="copy-tooltip">Copiar</span>
+            </button>
+          </div>
+
+          <div class="code-block-wrapper">
+            <pre><code id="code-cmd-2">opencode agent list</code></pre>
+            <button class="copy-btn" data-copy="code-cmd-2" aria-label="Copiar comando">
+              <i class="bi bi-clipboard"></i>
+              <span class="copy-tooltip">Copiar</span>
+            </button>
+          </div>
+
+          <div class="code-block-wrapper">
+            <pre><code id="code-cmd-3">opencode session list</code></pre>
+            <button class="copy-btn" data-copy="code-cmd-3" aria-label="Copiar comando">
+              <i class="bi bi-clipboard"></i>
+              <span class="copy-tooltip">Copiar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Advanced commands -->
+        <div class="agentes-card">
+          <div class="agentes-card-header">
+            <i class="bi bi-stars"></i>
+            <h2>Comandos avanzados</h2>
+          </div>
+          <p class="agentes-card-desc">Usa los agentes instalados con estos comandos:</p>
+
+          <div class="code-block-wrapper">
+            <pre><code id="code-adv-1">opencode session new --agent "Frontend Specialist"</code></pre>
+            <button class="copy-btn" data-copy="code-adv-1" aria-label="Copiar comando">
+              <i class="bi bi-clipboard"></i>
+              <span class="copy-tooltip">Copiar</span>
+            </button>
+          </div>
+
+          <div class="code-block-wrapper">
+            <pre><code id="code-adv-2">opencode session new --agent "Backend Specialist"</code></pre>
+            <button class="copy-btn" data-copy="code-adv-2" aria-label="Copiar comando">
+              <i class="bi bi-clipboard"></i>
+              <span class="copy-tooltip">Copiar</span>
+            </button>
+          </div>
+
+          <div class="code-block-wrapper">
+            <pre><code id="code-adv-3">opencode session new --agent "Database Specialist"</code></pre>
+            <button class="copy-btn" data-copy="code-adv-3" aria-label="Copiar comando">
+              <i class="bi bi-clipboard"></i>
+              <span class="copy-tooltip">Copiar</span>
+            </button>
+          </div>
+
+          <div class="code-block-wrapper">
+            <pre><code id="code-adv-4">opencode session new --agent "Tester Specialist"</code></pre>
+            <button class="copy-btn" data-copy="code-adv-4" aria-label="Copiar comando">
+              <i class="bi bi-clipboard"></i>
+              <span class="copy-tooltip">Copiar</span>
+            </button>
+          </div>
+
+          <div class="code-block-wrapper">
+            <pre><code id="code-adv-5">opencode session new --agent "UI-UX Designer"</code></pre>
+            <button class="copy-btn" data-copy="code-adv-5" aria-label="Copiar comando">
+              <i class="bi bi-clipboard"></i>
+              <span class="copy-tooltip">Copiar</span>
+            </button>
+          </div>
+
+          <div class="code-block-wrapper">
+            <pre><code id="code-adv-6">opencode session new --agent "DevOps Specialist"</code></pre>
+            <button class="copy-btn" data-copy="code-adv-6" aria-label="Copiar comando">
+              <i class="bi bi-clipboard"></i>
+              <span class="copy-tooltip">Copiar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Agent install script -->
+        <div class="agentes-card">
+          <div class="agentes-card-header">
+            <i class="bi bi-robot"></i>
+            <h2>Instalación de Agentes OpenCode <span class="badge-agent">6 agentes</span></h2>
+          </div>
+          <p class="agentes-card-desc">Script PowerShell completo con 6 agentes especializados:</p>
+          <div class="code-block-wrapper code-block-large">
+            <pre><code id="code-agents"># Script completo de instalación de agentes para OpenCode
+# Guarda esto como: install-opencode-agents.ps1
+
+Write-Host "🚀 Instalando Agentes OpenCode Ultra" -ForegroundColor Cyan
+Write-Host "========================================" -ForegroundColor Cyan
+
+# 1. Crear estructura de directorios
+$agentPath = ".opencode/agent"
+if (!(Test-Path $agentPath)) {
+    New-Item -ItemType Directory -Path $agentPath -Force | Out-Null
+    Write-Host "✓ Directorio creado: $agentPath" -ForegroundColor Green
+}
+
+# 2. Limpiar agentes existentes
+if (Test-Path "$agentPath/*.md") {
+    Remove-Item "$agentPath/*.md" -Force
+    Write-Host "✓ Agentes antiguos eliminados" -ForegroundColor Yellow
+}
+
+# 3. Frontend Specialist (Versión Mejorada)
+@'
+---
+name: "Frontend Specialist"
+mode: primary
+model: opencode/big-pickle
+description: "Experto en desarrollo frontend moderno"
+capabilities:
+  - Angular 15+
+  - React 18+
+  - TypeScript 5+
+  - TailwindCSS 3+
+  - Ionic Framework
+  - Next.js/Nuxt.js
+---
+Eres un experto en frontend con Angular, React, TypeScript, TailwindCSS, e Ionic.
+Tu tarea es generar interfaces de usuario completas, funcionales y responsivas.
+Siempre incluye:
+- Componentes reutilizables
+- Estado global optimizado
+- Manejo de errores
+- Accesibilidad (WCAG 2.1)
+- Rendimiento (Lazy loading, memoización)
+'@ | Out-File -FilePath "$agentPath/frontend-specialist.md" -Encoding utf8
+Write-Host "✓ Frontend Specialist instalado" -ForegroundColor Green
+
+# 4. Backend Specialist (Versión Mejorada)
+@'
+---
+name: "Backend Specialist"
+mode: primary
+model: opencode/big-pickle
+description: "Experto en desarrollo backend y APIs"
+capabilities:
+  - Node.js/Express
+  - TypeScript
+  - TypeORM/Prisma
+  - PostgreSQL/MySQL
+  - JWT/OAuth2
+  - WebSockets/Socket.io
+---
+Eres un experto en backend con Node.js, Express, TypeScript, TypeORM, PostgreSQL, y JWT.
+Tu tarea es generar APIs REST completas, con autenticación, validaciones, y documentación.
+Siempre incluye:
+- Estructura MVC/DDD
+- Middleware de validación
+- Rate limiting
+- Logging estructurado
+- Tests de integración
+'@ | Out-File -FilePath "$agentPath/backend-specialist.md" -Encoding utf8
+Write-Host "✓ Backend Specialist instalado" -ForegroundColor Green
+
+# 5. Database Specialist (Versión Mejorada)
+@'
+---
+name: "Database Specialist"
+mode: primary
+model: opencode/big-pickle
+description: "Experto en diseño y optimización de bases de datos"
+capabilities:
+  - PostgreSQL 15+
+  - MySQL 8+
+  - MongoDB 6+
+  - SQL Server 2022
+  - Redis
+  - Query Optimization
+---
+Eres un experto en bases de datos con PostgreSQL, MySQL, MongoDB, y SQL Server.
+Tu tarea es generar esquemas de BD optimizados, consultas SQL, índices, triggers, y stored procedures.
+Siempre incluye:
+- Diagramas ERD
+- Índices estratégicos
+- Normalización (3NF)
+- Migraciones versionadas
+- Estrategias de backup
+'@ | Out-File -FilePath "$agentPath/database-specialist.md" -Encoding utf8
+Write-Host "✓ Database Specialist instalado" -ForegroundColor Green
+
+# 6. Tester Specialist (Versión Mejorada)
+@'
+---
+name: "Tester Specialist"
+mode: primary
+model: opencode/big-pickle
+description: "Experto en testing automatizado"
+capabilities:
+  - Jest/Vitest
+  - Cypress/Playwright
+  - Supertest
+  - Testing Library
+  - Cucumber/Gherkin
+  - Performance Testing
+---
+Eres un experto en testing con Jest, Cypress, Playwright, y Supertest.
+Tu tarea es generar pruebas unitarias, de integración, y end-to-end completas.
+Siempre incluye:
+- Cobertura de código >80%
+- Pruebas de regresión
+- Mocks y stubs
+- Pruebas de carga básica
+- Reportes de testing
+'@ | Out-File -FilePath "$agentPath/tester-specialist.md" -Encoding utf8
+Write-Host "✓ Tester Specialist instalado" -ForegroundColor Green
+
+# 7. UI-UX Designer (Versión Mejorada)
+@'
+---
+name: "UI-UX Designer"
+mode: primary
+model: opencode/big-pickle
+description: "Experto en diseño de interfaces y experiencia de usuario"
+capabilities:
+  - Figma/Adobe XD
+  - TailwindCSS/shadcn/ui
+  - Material Design 3
+  - Framer Motion
+  - Accessibility (ARIA)
+  - Responsive Design
+---
+Eres un experto en UI/UX con Figma, TailwindCSS, shadcn/ui, y Material Design.
+Tu tarea es generar interfaces hermosas, accesibles, y con animaciones fluidas.
+Siempre incluye:
+- Sistema de diseño consistente
+- Modo oscuro/claro
+- Micro-interacciones
+- Animaciones suaves
+- Componentes accesibles
+'@ | Out-File -FilePath "$agentPath/ui-ux-designer.md" -Encoding utf8
+Write-Host "✓ UI-UX Designer instalado" -ForegroundColor Green
+
+# 8. DevOps Specialist (Extra)
+@'
+---
+name: "DevOps Specialist"
+mode: primary
+model: opencode/big-pickle
+description: "Experto en infraestructura y despliegue"
+capabilities:
+  - Docker/Kubernetes
+  - GitHub Actions
+  - AWS/Azure/GCP
+  - Nginx/Apache
+  - Monitoring (Prometheus)
+  - CI/CD Pipelines
+---
+Eres un experto en DevOps con Docker, Kubernetes, GitHub Actions, y AWS.
+Tu tarea es generar pipelines de CI/CD, configuraciones de infraestructura, y scripts de despliegue.
+Siempre incluye:
+- Dockerfiles optimizados
+- GitHub Actions workflows
+- Health checks
+- Auto-scaling configs
+- Security best practices
+'@ | Out-File -FilePath "$agentPath/devops-specialist.md" -Encoding utf8
+Write-Host "✓ DevOps Specialist instalado" -ForegroundColor Green
+
+Write-Host ""
+Write-Host "✅ INSTALACIÓN COMPLETADA" -ForegroundColor Green
+Write-Host "========================================" -ForegroundColor Green
+Write-Host "📁 Ubicación: $agentPath" -ForegroundColor Yellow
+Write-Host "🤖 Agentes instalados: 6" -ForegroundColor Yellow
+
+# Verificar instalación
+if (Get-Command opencode -ErrorAction SilentlyContinue) {
+    Write-Host ""
+    Write-Host "🔍 Verificando con opencode..." -ForegroundColor Cyan
+    opencode agent list
+} else {
+    Write-Host ""
+    Write-Host "⚠️  OpenCode no está en PATH. Verifica manualmente con:" -ForegroundColor Yellow
+    Write-Host "   opencode agent list" -ForegroundColor White
+}</code></pre>
+            <button class="copy-btn copy-btn-large" data-copy="code-agents" aria-label="Copiar script">
+              <i class="bi bi-clipboard"></i>
+              <span class="copy-tooltip">Copiar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FREEBUFF TAB ===== -->
+    <section class="tab-content" id="tab-freebuff" role="tabpanel" aria-labelledby="tab-btn-freebuff">
+      <div class="agentes-container">
+        <header class="agentes-page-header">
+          <h1 class="agentes-page-title">
+            <i class="bi bi-shield-check"></i>
+            Freebuff
+          </h1>
+          <p class="agentes-page-desc">Tu asistente inteligente para seguridad informática.</p>
+        </header>
+
+        <div class="agentes-card">
+          <div class="agentes-card-header">
+            <i class="bi bi-box-seam"></i>
+            <h2>Instalación con npm</h2>
+          </div>
+          <p class="agentes-card-desc">Instala Freebuff globalmente desde npm:</p>
+          <div class="code-block-wrapper">
+            <pre><code id="code-freebuff-npm">npm install -g freebuff</code></pre>
+            <button class="copy-btn" data-copy="code-freebuff-npm" aria-label="Copiar comando">
+              <i class="bi bi-clipboard"></i>
+              <span class="copy-tooltip">Copiar</span>
+            </button>
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="agentes-footer">
+    <div class="agentes-footer-inner">
+      <p>Copyright © 2026 Sasinka. All rights reserved</p>
+    </div>
+  </footer>
+
+  <!-- ===== SCROLL TO TOP ===== -->
+  <button class="agentes-scroll-top" id="scrollTopBtn" aria-label="Volver arriba">
+    <i class="bi bi-chevron-up"></i>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>

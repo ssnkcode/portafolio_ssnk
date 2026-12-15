@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>Cristian Sasinka - CV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #111111 50%, #0a0a0a 100%);
+            padding: 20px;
+            color: #c8c8c8;
+            min-height: 100vh;
+        }
+
+        .cv-container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: linear-gradient(160deg, #121212 0%, #1a1a1a 100%);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(220, 20, 60, 0.03);
+            border: 1px solid rgba(220, 20, 60, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #141414 0%, #1a1a1a 50%, #0d0d0d 100%);
+            border-bottom: 2px solid rgba(220, 20, 60, 0.2);
+            color: #f0f0f0;
+            padding: 30px;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #dc143c, transparent);
+        }
+
+        .foto {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(220, 20, 60, 0.4);
+            box-shadow: 0 0 30px rgba(220, 20, 60, 0.15);
+            flex-shrink: 0;
+        }
+
+        .header-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .nombre {
+            font-size: 28px;
+            margin-bottom: 4px;
+            color: #f0f0f0;
+            text-shadow: 0 0 30px rgba(220, 20, 60, 0.2);
+        }
+
+        .header-info > div:nth-child(2) {
+            color: #dc143c;
+            font-size: 16px;
+            font-weight: 600;
+            text-shadow: 0 0 20px rgba(220, 20, 60, 0.2);
+        }
+
+        .contacto {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            font-size: 13px;
+            color: #a0a0a0;
+        }
+
+        .content {
+            padding: 25px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #dc143c;
+            border-bottom: 2px solid rgba(220, 20, 60, 0.2);
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(220, 20, 60, 0.15);
+        }
+
+        .content p {
+            color: #b8b8b8;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .job, .education-item {
+            margin-bottom: 22px;
+            padding-left: 12px;
+            border-left: 2px solid rgba(220, 20, 60, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .job:hover, .education-item:hover {
+            border-left-color: #dc143c;
+        }
+
+        .job-title {
+            font-weight: 700;
+            font-size: 17px;
+            color: #e8e8e8;
+        }
+
+        .job-company {
+            color: #909090;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .job-date {
+            color: #dc143c;
+            font-size: 13px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .job-highlights {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .job-highlights li {
+            margin-bottom: 6px;
+            position: relative;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #b0b0b0;
+        }
+
+        .job-highlights li:before {
+            content: "▸";
+            color: #dc143c;
+            position: absolute;
+            left: -18px;
+            font-weight: bold;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.1), rgba(220, 20, 60, 0.05));
+            border: 1px solid rgba(220, 20, 60, 0.15);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #d0d0d0;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .skill-tag:hover {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.25), rgba(220, 20, 60, 0.1));
+            border-color: rgba(220, 20, 60, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.15);
+            color: #fff;
+        }
+
+        .download-btn-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #dc143c, #8b0000);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(220, 20, 60, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: inherit;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-download:hover {
+            background: linear-gradient(135deg, #ff1a4a, #a00000);
+            transform: scale(1.06);
+            box-shadow: 0 8px 30px rgba(220, 20, 60, 0.45);
+        }
+
+        .btn-download:active {
+            transform: scale(0.97);
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #dc143c, #8b0000);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #ff1a4a, #a00000);
+        }
+
+        /* ===== SELECTION ===== */
+        ::selection {
+            background: rgba(220, 20, 60, 0.4);
+            color: #fff;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .cv-container {
+                margin: 10px auto;
+                border-radius: 12px;
+            }
+
+            .header {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px 20px;
+            }
+
+            .foto {
+                width: 100px;
+                height: 100px;
+            }
+
+            .nombre {
+                font-size: 24px;
+            }
+
+            .contacto {
+                justify-content: center;
+                font-size: 12px;
+                gap: 10px;
+            }
+
+            .content {
+                padding: 18px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+
+            .job-title {
+                font-size: 16px;
+            }
+
+            .btn-download {
+                padding: 12px 20px;
+                font-size: 14px;
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contacto {
+                flex-direction: column;
+                gap: 6px;
+                align-items: center;
+            }
+
+            .job-highlights li {
+                font-size: 13px;
+            }
+
+            .skill-tag {
+                font-size: 12px;
+                padding: 5px 12px;
+            }
+
+            .btn-download {
+                padding: 10px 18px;
+                font-size: 13px;
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+
+        @media (max-width: 290px) {
+            body {
+                padding: 5px;
+            }
+
+            .nombre {
+                font-size: 20px;
+            }
+
+            .foto {
+                width: 80px;
+                height: 80px;
+            }
+
+            .section-title {
+                font-size: 16px;
+            }
+
+            .btn-download {
+                position: static;
+                margin: 20px auto 0;
+                display: inline-flex;
+                justify-content: center;
+            }
+
+            .download-btn-container {
+                position: static;
+                text-align: center;
+                margin-top: 20px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                color: #333;
+            }
+
+            .cv-container {
+                background: white;
+                border: none;
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .header {
+                background: #2c3e50 !important;
+                border-bottom: none;
+            }
+
+            .header::after {
+                display: none;
+            }
+
+            .content p, .job-highlights li {
+                color: #444;
+            }
+
+            .job-title {
+                color: #222;
+            }
+
+            .btn-download, .download-btn-container {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <div class="header">
+            <img src="mi_bello_rostro.png" alt="Foto de Cristian Sasinka" class="foto">
+            <div class="header-info">
+                <div class="nombre">Cristian Sasinka</div>
+                <div>Desarrollador Fullstack</div>
+                <div class="contacto">
+                    <span>📧 sasinka2011@gmail.com</span>
+                    <span>📞 +54 3541-682310</span>
+                    <span>📍 Los Chañares, Santa María de Punilla, Córdoba</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <div class="section-title">Perfil Profesional</div>
+                <p>Soy una persona que se esfuerza en todo por garantizar la satisfacción del cliente, soy versátil y capaz de simultanear varias tareas, destaco por mi capacidad de liderazgo, con alta experiencia en entornos laborales donde se valora el compromiso. Me caracterizo por mi dinamismo, proactividad y entusiasmo. Poseo buenos conocimientos digitales. Busco desarrollarme profesionalmente. Poseo una excelente capacidad de organización.</p>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Educación</div>
+                <div class="education-item">
+                    <div class="job-title">Analista Jurídico</div>
+                    <div class="job-company">Ceicos</div>
+                    <div class="job-date">2020</div>
+                </div>
+                <div class="education-item">
+                    <div class="job-title">Programación Full Stack</div>
+                    <div class="job-company">UPC - Universidad Provincial de Córdoba</div>
+                    <div class="job-date">Cursando</div>
+                </div>
+                <div class="education-item">
+                    <div class="job-title">Programación y Desarrollo Web</div>
+                    <div class="job-company">Instituto Mariano Moreno</div>
+                    <div class="job-date">2019 - 2022</div>
+                </div>
+                <div class="education-item">
+                    <div class="job-title">Oratoria en Expresión</div>
+                    <div class="job-company">Universidad Nacional de Córdoba (UNC)</div>
+                    <div class="job-date">2019 - 2021</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Habilidades</div>
+                <div class="skills">
+                    <span class="skill-tag">Excel</span>
+                    <span class="skill-tag">Gestión de equipos</span>
+                    <span class="skill-tag">Atención a los detalles</span>
+                    <span class="skill-tag">Aprendizaje rápido</span>
+                    <span class="skill-tag">Flexibilidad</span>
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">SQL</span>
+                </div>
+            </div>
+
+            <div style="page-break-before: always; break-before: page;"></div>
+
+            <div class="section">
+                <div class="section-title">Experiencia Laboral</div>
+
+                <div class="job">
+                    <div class="job-title">Desarrollador Fullstack Freelance</div>
+                    <div class="job-company">Trabajo independiente - Remoto</div>
+                    <div class="job-date">Enero 2025 - Presente</div>
+                    <ul class="job-highlights">
+                        <li>Diseño, desarrollo y mantenimiento de aplicaciones web y móviles completas utilizando tecnologías como React, Node.js, Python y bases de datos SQL</li>
+                        <li>Colaboración directa con clientes para definir requisitos, prototipar soluciones y entregar proyectos personalizados</li>
+                        <li>Implementación de APIs RESTful y microservicios para integrar diversas funcionalidades</li>
+                        <li>Optimización del rendimiento, seguridad y escalabilidad de las aplicaciones desarrolladas</li>
+                        <li>Gestión de proyectos y comunicación efectiva con stakeholders para asegurar la entrega a tiempo y dentro del presupuesto</li>
+                        <li>Desarrollo de interfaces de usuario responsivas y accesibles, garantizando una excelente experiencia de usuario</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-title">Operario Integral</div>
+                    <div class="job-company">SasinkaReciclados - Santa María, Córdoba</div>
+                    <div class="job-date">2023 - Noviembre 2024</div>
+                    <ul class="job-highlights">
+                        <li>Atención al público como cajero</li>
+                        <li>Gestión personalizada de clientes potenciales y en cartera</li>
+                        <li>Atención a proveedores</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-title">Cajero y Atención al Cliente</div>
+                    <div class="job-company">Minimercado Caparral - Santa María, Córdoba</div>
+                    <div class="job-date">2023 - Febrero 2023</div>
+                    <ul class="job-highlights">
+                        <li>Gestión de clientes</li>
+                        <li>Manejo de caja</li>
+                        <li>Atención a proveedores</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-title">Guardia de Seguridad</div>
+                    <div class="job-company">Fenix Seguridad - Carlos Paz, Córdoba</div>
+                    <div class="job-date">2019 - Enero 2021</div>
+                    <ul class="job-highlights">
+                        <li>Realizar controles de ingreso</li>
+                        <li>Realizar inspecciones de mina</li>
+                        <li>Reportar novedades</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-title">Cajero y Mozo</div>
+                    <div class="job-company">Delicity Resto-bar - Carlos Paz, Córdoba</div>
+                    <div class="job-date">2014 - 2017</div>
+                    <ul class="job-highlights">
+                        <li>Atención al público</li>
+                        <li>Atención a proveedores</li>
+                        <li>Control de stock</li>
+                        <li>Manejo de caja</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Idiomas</div>
+                <div class="skills">
+                    <span class="skill-tag">Español - Nativo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="download-btn-container">
+        <button class="btn-download" onclick="descargarCV()">
+            📄 Descargar CV (PDF)
+        </button>
+    </div>
+
+    <script>
+        function descargarCV() {
+            const enlace = document.createElement('a');
+            enlace.href = "CV_Cristian_Sasinka.pdf";
+            enlace.download = "Cristian_Sasinka_CV.pdf";
+            enlace.style.display = 'none';
+            document.body.appendChild(enlace);
+            enlace.click();
+            document.body.removeChild(enlace);
+        }
+    </script>
+</body>
+</html>
