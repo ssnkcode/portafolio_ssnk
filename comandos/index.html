@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Atajos y comandos de Git y GitHub - Cristian Sasinka">
+  <title>Comandos · Cristian Sasinka</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='10' width='24' height='18' rx='4' fill='%231a1a1a' stroke='%23dc143c' stroke-width='2'/%3E%3Cpath d='M16 4v6' stroke='%23dc143c' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='3' r='2.5' fill='%23dc143c'/%3E%3Ccircle cx='11' cy='18' r='2.5' fill='%23dc143c'/%3E%3Ccircle cx='21' cy='18' r='2.5' fill='%23dc143c'/%3E%3Ccircle cx='11' cy='18' r='1' fill='%23fff'/%3E%3Ccircle cx='21' cy='18' r='1' fill='%23fff'/%3E%3Crect x='11' y='24' width='10' height='2' rx='1' fill='%23dc143c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../agentes/style.css">
+  <style>
+    /* Evitar FOUC: ocultar tabs hasta que JS cargue */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Permitir etiquetas largas en tabs y overlay */
+    .agentes-tab {
+      max-width: 100%;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    /* Explicación paso a paso */
+    .explain-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 8px;
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .explain-list li {
+      position: relative;
+      padding: 14px 16px 14px 52px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-left: 3px solid rgba(220, 20, 60, 0.5);
+      border-radius: 10px;
+      color: #bbb;
+      font-size: 1.3rem;
+      line-height: 1.7;
+      transition: all 0.3s ease;
+      counter-increment: step;
+    }
+
+    .explain-list li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(220, 20, 60, 0.25), rgba(220, 20, 60, 0.08));
+      border: 1px solid rgba(220, 20, 60, 0.35);
+      color: #dc143c;
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .explain-list li:hover {
+      border-color: rgba(220, 20, 60, 0.25);
+      border-left-color: #dc143c;
+      background: rgba(220, 20, 60, 0.04);
+      transform: translateX(4px);
+    }
+
+    .explain-list code {
+      display: inline;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.15rem;
+      color: #f0f0f0;
+      background: rgba(220, 20, 60, 0.1);
+      border: 1px solid rgba(220, 20, 60, 0.18);
+      border-radius: 5px;
+      padding: 2px 6px;
+      word-break: break-word;
+    }
+
+    .explain-list .explain-arrow {
+      color: #dc143c;
+      font-weight: 600;
+    }
+
+    @media screen and (max-width: 479px) {
+      .explain-list li {
+        padding: 12px 12px 12px 44px;
+        font-size: 1.2rem;
+      }
+
+      .explain-list li::before {
+        left: 10px;
+        top: 12px;
+        width: 22px;
+        height: 22px;
+      }
+
+      .explain-list code {
+        font-size: 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="agentes-navbar" id="agentesNavbar" role="navigation" aria-label="Navegación de Comandos">
+    <div class="agentes-navbar-inner">
+      <a href="../index.html" class="agentes-brand" aria-label="Volver al portfolio">
+        <span class="brand-arrow"><i class="bi bi-arrow-left"></i></span>
+        <span class="brand-text"><span>C</span>ristian <span>S</span>asinka</span>
+      </a>
+
+      <div class="agentes-nav-tabs" role="tablist">
+        <button class="agentes-tab active" data-tab="github" role="tab" aria-selected="true" aria-controls="tab-github" id="tab-btn-github">
+          <i class="bi bi-github"></i>
+          <span>atajos-comandos-github</span>
+        </button>
+      </div>
+
+      <button class="agentes-menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <i class="bi bi-list"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== MOBILE OVERLAY MENU ===== -->
+  <div class="agentes-overlay" id="agentesOverlay" role="dialog" aria-hidden="true">
+    <div class="agentes-overlay-content">
+      <button class="agentes-overlay-close" id="overlayClose" aria-label="Cerrar menú">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <div class="agentes-overlay-tabs">
+        <button class="agentes-tab active" data-tab="github" role="tab" aria-selected="true" aria-controls="tab-github">
+          <i class="bi bi-github"></i>
+          <span>atajos-comandos-github</span>
+        </button>
+      </div>
+      <a href="../index.html" class="agentes-overlay-back">
+        <i class="bi bi-arrow-left"></i>
+        Volver al portfolio
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="agentes-main" id="agentesMain">
+
+    <!-- ===== ATAJOS COMANDOS GITHUB TAB ===== -->
+    <section class="tab-content active" id="tab-github" role="tabpanel" aria-labelledby="tab-btn-github">
+      <div class="agentes-container">
+        <header class="agentes-page-header">
+          <h1 class="agentes-page-title">
+            <i class="bi bi-github"></i>
+            atajos-comandos-github
+          </h1>
+          <p class="agentes-page-desc">Script de PowerShell para inicializar/actualizar un repositorio, seleccionar archivos, hacer commit y subir a GitHub automáticamente.</p>
+        </header>
+
+        <!-- Comando -->
+        <div class="agentes-card">
+          <div class="agentes-card-header">
+            <i class="bi bi-terminal"></i>
+            <h2>Script de commit y push guiado</h2>
+          </div>
+          <p class="agentes-card-desc">Copiá y pegá este comando en PowerShell dentro de la carpeta de tu proyecto:</p>
+          <div class="code-block-wrapper code-block-large">
+            <pre><code id="code-commit-push">$r=Read-Host "s/n";if($r -eq "n"){return};if(-not(Test-Path .git)){git init}else{Write-Host "Repo ya inicializado; actualizando...";$u=Read-Host "Actualizar desde remoto (git pull)? s/n";if($u -eq "s"){$rem=git remote get-url origin 2&gt;$null;if($LASTEXITCODE -eq 0){git pull}else{Write-Host "Sin remoto origin; se omite git pull"}}};$f=@(git status --porcelain|ForEach-Object{$_.Substring(3).Trim()});for($i=0;$i &lt; $f.Count;$i++){Write-Host "[$i] $($f[$i])"};$s=Read-Host "Numeros separados por coma o 'all'";if($s -eq "all"){git add .}elseif($s){$s.Split(",")|ForEach-Object{$idx=[int]$_.Trim();if($idx -ge 0 -and $idx &lt; $f.Count){git add -- $f[$idx]}}};$m=Read-Host "Nombre del commit";git commit -m "$m";$rem=git remote get-url origin 2&gt;$null;if($LASTEXITCODE -eq 0){git push}else{$n=Read-Host "Nombre del repositorio";gh repo create "$n" --public --source=. --remote=origin --push}</code></pre>
+            <button class="copy-btn copy-btn-large" data-copy="code-commit-push" aria-label="Copiar comando">
+              <i class="bi bi-clipboard"></i>
+              <span class="copy-tooltip">Copiar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Explicación -->
+        <div class="agentes-card">
+          <div class="agentes-card-header">
+            <i class="bi bi-list-check"></i>
+            <h2>Qué hace paso a paso</h2>
+          </div>
+          <ol class="explain-list">
+            <li>
+              <code>$r=Read-Host "s/n"; if($r -eq "n"){return}</code>
+              <span class="explain-arrow"> → </span>
+              Pide confirmación inicial; si respondés "n", cancela todo.
+            </li>
+            <li>
+              <code>if(-not(Test-Path .git)){git init}</code>
+              <span class="explain-arrow"> → </span>
+              Si no hay repositorio Git, lo inicializa.
+            </li>
+            <li>
+              <code>else{Write-Host "Repo ya inicializado..."; $u=Read-Host "Actualizar desde remoto (git pull)? s/n"}</code>
+              <span class="explain-arrow"> → </span>
+              Si ya existe <code>.git</code>, te pregunta si querés actualizar.
+            </li>
+            <li>
+              <code>if($u -eq "s"){$rem=git remote get-url origin 2&gt;$null; if($LASTEXITCODE -eq 0){git pull} else {Write-Host "Sin remoto origin; se omite git pull"}}</code>
+              <span class="explain-arrow"> → </span>
+              Si dijiste "s", verifica si existe el remoto origin; si existe, ejecuta <code>git pull</code>; si no, avisa que se omite.
+            </li>
+            <li>
+              <code>$f=@(git status --porcelain | ...)</code>
+              <span class="explain-arrow"> → </span>
+              Lista los archivos modificados/nuevos y los guarda en un array.
+            </li>
+            <li>
+              <code>for(...) { Write-Host "[$i] $($f[$i])" }</code>
+              <span class="explain-arrow"> → </span>
+              Muestra cada archivo con su índice.
+            </li>
+            <li>
+              <code>$s=Read-Host "Numeros separados por coma o 'all'"</code>
+              <span class="explain-arrow"> → </span>
+              Te pide qué archivos agregar (índices o all).
+            </li>
+            <li>
+              <code>if($s -eq "all"){git add .} elseif($s){...}</code>
+              <span class="explain-arrow"> → </span>
+              Agrega todos o solo los índices elegidos.
+            </li>
+            <li>
+              <code>$m=Read-Host "Nombre del commit"; git commit -m "$m"</code>
+              <span class="explain-arrow"> → </span>
+              Pide el mensaje del commit y lo ejecuta.
+            </li>
+            <li>
+              <code>$rem=git remote get-url origin 2&gt;$null; if($LASTEXITCODE -eq 0){git push}</code>
+              <span class="explain-arrow"> → </span>
+              Si hay remoto origin, hace <code>git push</code>.
+            </li>
+            <li>
+              <code>else{$n=Read-Host "Nombre del repositorio"; gh repo create "$n" --public --source=. --remote=origin --push}</code>
+              <span class="explain-arrow"> → </span>
+              Si no hay remoto, pide nombre de repo y lo crea en GitHub con <code>gh</code>, vinculándolo y subiendo todo.
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="agentes-footer">
+    <div class="agentes-footer-inner">
+      <p>Copyright © 2026 Sasinka. All rights reserved</p>
+    </div>
+  </footer>
+
+  <!-- ===== SCROLL TO TOP ===== -->
+  <button class="agentes-scroll-top" id="scrollTopBtn" aria-label="Volver arriba">
+    <i class="bi bi-chevron-up"></i>
+  </button>
+
+  <script src="../agentes/app.js"></script>
+</body>
+</html>
